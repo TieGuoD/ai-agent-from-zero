@@ -1,6 +1,6 @@
 # 第 2 章：Prompt Engineering —— Agent 的语言接口
 
-> **本章定位：** Prompt 是人与 LLM 的唯一通信通道，也是 Agent 与 LLM 的核心接口。无论 Agent 的架构多么复杂，它对 LLM 的控制完全通过 Prompt 实现。可以说，Prompt 的质量直接决定了 Agent 的行为质量。本章将带你从零掌握 Prompt Engineering 的核心技术和工程实践。
+> **本章定位：** Prompt 是人与 LLM 的重要接口，但不是 Agent 的唯一控制面。工具 Schema、状态机、权限策略、上下文裁剪和输出验证同样决定系统行为；Prompt 不能替代这些运行时约束。本章将带你掌握提示设计，并学会把它放进可测试的工程边界中。
 
 ---
 
@@ -105,7 +105,7 @@ user_input = "请审查以下代码的安全性：\n```python\ndef login(usernam
 
 ### 2.1.4 为什么 Prompt 如此重要
 
-LLM 是一个概率模型，它的行为完全由输入（Prompt）决定。同一个模型：
+LLM 是一个概率模型，Prompt 会显著影响输出，但行为还受到模型版本、采样参数、工具定义、上下文和运行时策略影响。同一个模型：
 
 - 好的 Prompt → 准确、有用、格式正确的输出
 - 差的 Prompt → 模糊、错误、格式混乱的输出
@@ -273,7 +273,7 @@ CODE_REVIEW_AGENT_PROMPT = """你是一个专业的代码审查专家。
 4. 最佳实践：设计模式、错误处理、测试覆盖
 
 ## 输出格式
-```json
+~~~json
 {
     "summary": "总体评价",
     "security_issues": [...],
@@ -415,7 +415,7 @@ output_few_shot = """示例：
     "score": 4,
     "suggestions": ["使用参数化查询"]
 }
-```"""
+~~~"""
 ```
 
 ---
@@ -1014,7 +1014,7 @@ test_cases = [
 
 - **Few-shot Learning：** 通过提供少量示例让 LLM 学习任务模式。示例的质量比数量更重要。
 
-- **Chain-of-Thought：** 让 LLM 展示推理过程，提高复杂任务的准确性。在 Agent 的决策过程中特别有用。
+- **中间推理与结构化计划：** 额外的分解步骤有时能提高复杂任务表现，但会增加成本，也不应把模型的隐藏推理当作可审计事实。生产系统更适合记录可验证的计划、工具参数、证据和结果。
 
 - **Structured Output：** 使用 JSON Mode 或 Pydantic 让 LLM 输出结构化数据，便于 Agent 处理。
 

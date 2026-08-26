@@ -1,4 +1,4 @@
-# 第 28 章 AutoGen 框架 —— 对话驱动的 Multi-Agent
+# 第 28 章：AutoGen 框架 —— 对话驱动的 Multi-Agent
 
 > "对话是人类协作的最基本形式。AutoGen 框架的核心理念正是如此——让多个 Agent 通过自然语言对话来协作完成任务，就像人类团队成员之间的讨论一样自然和高效。"
 
@@ -978,7 +978,7 @@ class CodeAgent:
 4. 使用 print() 输出结果
 5. 只输出 Python 代码，不要其他文字
 
-```python"""
+~~~python"""
         
         messages = [{"role": "user", "content": prompt}]
         response = call_llm(messages, model=self.model, temperature=0.3)
@@ -1000,9 +1000,9 @@ class CodeAgent:
 原始任务: {task}
 
 原始代码:
-```python
+~~~python
 {original_code}
-```
+~~~
 
 错误信息:
 {error}

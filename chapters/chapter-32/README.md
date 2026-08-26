@@ -194,7 +194,7 @@ def calculate(expression: str) -> str:
     """安全地计算数学表达式"""
     try:
         allowed = {"abs": abs, "round": round, "min": min, "max": max}
-        result = eval(expression, {"__builtins__": {}}, allowed)
+        result = safe_calculate(expression)
         return f"计算结果: {result}"
     except Exception as e:
         return f"计算错误: {e}"
@@ -443,7 +443,7 @@ class TracedAgent:
     @traceable(name="计算工具", run_type="tool", tags=["calculation"])
     def _calculate(self, expression: str) -> str:
         try:
-            result = eval(expression, {"__builtins__": {}}, {})
+            result = safe_calculate(expression)
             return f"计算结果: {expression} = {result}"
         except Exception as e:
             return f"计算错误: {e}"

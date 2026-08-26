@@ -405,7 +405,7 @@ def calculator(expression: str) -> str:
         # 安全的数学计算
         import ast
         tree = ast.parse(expression, mode='eval')
-        return str(eval(compile(tree, '<calc>', 'eval')))
+        return safe_calculate(expression)
     except Exception as e:
         return f"计算错误: {e}"
 
@@ -798,4 +798,3 @@ chain = cleaner | prompt | model | parser
 **选择 LangChain 的场景：** 需要多个 LLM 调用串联的复杂应用；需要集成多种工具和数据源的 Agent 系统；需要快速原型验证的项目；需要对话历史管理、RAG、Agent 等高级功能；团队协作开发，需要统一的代码规范和接口。
 
 **折中方案：** 使用 LangChain 的底层组件（如 Prompt 模板、输出解析器），但不用它的链式编排。这样既能享受组件化的好处，又不会有太多框架开销。
-

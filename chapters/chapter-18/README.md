@@ -575,7 +575,7 @@ class WorkflowEngine:
         condition_expr = step["condition"]
         
         try:
-            condition_result = eval(condition_expr, {"context": context, "ctx": context})
+            condition_result = evaluate_condition(condition_expr, context)
         except Exception:
             condition_result = False
         
@@ -931,4 +931,3 @@ def execute_with_timeout(tool_func, args, timeout=30):
 - **安全控制**确保工具使用不会造成危害。权限管理控制谁能用什么工具，输入验证防止注入攻击，审计日志记录所有操作。
 
 - **使用评估**帮助优化工具选择和成功率。通过统计调用次数、成功率、响应时间等指标，可以发现需要优化或替换的工具。
-

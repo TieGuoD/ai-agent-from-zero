@@ -280,7 +280,7 @@ def demo_react_agent():
             # 安全的数学计算
             import ast
             tree = ast.parse(expression, mode='eval')
-            return str(eval(compile(tree, '<calc>', 'eval')))
+            return safe_calculate(expression)
         except Exception as e:
             return f"计算错误: {e}"
     
@@ -992,4 +992,3 @@ class SmartReasoningAgent:
 - **选择推理模式时要考虑**：任务是否需要外部信息（→ ReAct）、试错成本是否高（→ Reflexion）、步骤是否明确（→ Plan-and-Execute）、计算资源是否充足。
 
 - **常见陷阱**包括 ReAct 陷入循环、Reflexion 反思质量差、推理模式选择不当、Token 消耗过大。解决这些陷阱的关键是添加循环检测、结构化反思模板、动态模式选择和资源控制。
-

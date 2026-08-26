@@ -208,14 +208,25 @@ def calculator(expression: str) -> str:
     返回:
         计算结果
     """
-    try:
-        # 安全检查：只允许数学运算
-        allowed_chars = set("0123456789+-*/().% ")
-        if not all(c in allowed_chars for c in expression):
-            return "错误：只支持基本数学运算"
+    # 不要对用户输入使用 eval。这里采用 AST 白名单，只允许数字和二元运算。
+    import ast
+    import operator
 
-        result = eval(expression)  # 注意：生产环境应使用更安全的计算方式
-        return str(result)
+    operators = {ast.Add: operator.add, ast.Sub: operator.sub,
+                 ast.Mult: operator.mul, ast.Div: operator.truediv,
+                 ast.Mod: operator.mod}
+
+    def visit(node):
+        if isinstance(node, ast.Expression):
+            return visit(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in operators:
+            return operators[type(node.op)](visit(node.left), visit(node.right))
+        raise ValueError("只支持数字及 + - * / % 运算")
+
+    try:
+        return str(visit(ast.parse(expression, mode="eval")))
     except Exception as e:
         return f"计算错误：{e}"
 
@@ -715,6 +726,7 @@ class TestAgentParsing:
         result = self.agent._parse_tool_call(message)
         assert result is None
 
+```
 
 ---
 
@@ -764,7 +776,7 @@ class TestAgentParsing:
 
 ### 下一步学习路径
 
-完成本章后，你已经具备了构建完整 Agent 系统的基础能力。接下来的学习路径建议如下。首先，深入学习 RAG 技术（第 11-12 章），让你的 Agent 能基于外部知识回答问题。然后，学习 Memory 系统（第 13 章），让 Agent 拥有长期记忆。接着，学习多 Agent 协作（第 14-15 章），让多个 Agent 协同工作。最后，学习生产部署（第 16-18 章），将 Agent 部署到生产环境。
+完成本章后，你已经具备了构建完整 Agent 系统的基础能力。接下来的学习路径建议如下。首先，深入学习 RAG 技术（第 11-12 章），让你的 Agent 能基于外部知识回答问题。然后，学习 Memory 系统（第 13-14 章），让 Agent 拥有长期记忆。接着，学习多 Agent 协作（第 23-30 章），让多个 Agent 协同工作。最后，学习生产部署（第 31-44 章），将 Agent 部署到生产环境。
 
 ### 实践建议
 

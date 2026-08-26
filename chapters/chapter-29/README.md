@@ -1,4 +1,4 @@
-# 第 29 章 CrewAI 框架 —— 协作型 Multi-Agent
+# 第 29 章：CrewAI 框架 —— 协作型 Multi-Agent
 
 > "如果说 AutoGen 让 Agent 通过对话来协作，那么 CrewAI 就是让 Agent 像一个真正的团队一样工作——有明确的角色分工、有清晰的任务流程、有可追踪的执行结果。CrewAI 将 Multi-Agent 协作提升到了工程化的高度。"
 
@@ -748,7 +748,7 @@ def write_file(file_path: str, content: str) -> str:
 def calculate(expression: str) -> str:
     """执行数学计算"""
     try:
-        result = eval(expression)
+        result = safe_calculate(expression)
         return f"计算结果: {expression} = {result}"
     except Exception as e:
         return f"计算失败: {e}"

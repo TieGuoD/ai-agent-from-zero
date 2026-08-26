@@ -348,6 +348,10 @@ ARGS: {"expression": "1+1"}"""
         assert result["tool_name"] == "search"  # 只取第一个
 
 
+# 示例复用第 10 章的 AST 白名单计算器
+from examples import safe_calculate
+
+
 class TestAgentTools:
     """测试 Agent 的工具组件"""
     
@@ -363,7 +367,7 @@ class TestAgentTools:
         )
         self.agent.register_tool(
             "calculate",
-            lambda expression="": str(eval(expression)),
+            lambda expression="": safe_calculate(expression),
             "计算数学表达式"
         )
         self.agent.register_tool(
@@ -733,9 +737,10 @@ def mock_llm():
 @pytest.fixture
 def agent_with_tools(mock_llm):
     """带工具的 Agent"""
+    from examples.agent_loop import calculate as safe_calculate
     agent = TestableAgent(llm_client=mock_llm)
     agent.register_tool("search", lambda query="": f"搜索: {query}", "搜索")
-    agent.register_tool("calculate", lambda expression="": str(eval(expression)), "计算")
+    agent.register_tool("calculate", lambda expression="": safe_calculate(expression), "计算")
     return agent
 
 @pytest.fixture

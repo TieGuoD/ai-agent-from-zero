@@ -486,7 +486,7 @@ class ObservableAgent:
         try:
             # 注意：生产环境应该用更安全的表达式解析器
             allowed_names = {"abs": abs, "round": round, "min": min, "max": max}
-            result = eval(expression, {"__builtins__": {}}, allowed_names)
+            result = safe_calculate(expression)
             return str(result)
         except Exception as e:
             return f"计算错误: {e}"
@@ -1189,4 +1189,4 @@ LLM 看到上下文中已经有了自己的回答，于是它在生成新回答�
 
 ---
 
-> **下一章预告：** 第 32 章将深入 LangSmith 这个专业的 LLM 可观测性平台，学习如何利用它的追踪、评估和调试功能来全面提升 Agent 的可观观测性水平。
+> **下一章预告：** 第 32 章将深入 LangSmith 这个专业的 LLM 可观测性平台，学习如何利用它的追踪、评估和调试功能来全面提升 Agent 的可观测性水平。

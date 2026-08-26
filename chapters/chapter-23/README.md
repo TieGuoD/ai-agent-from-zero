@@ -1,4 +1,4 @@
-# 第 23 章 Multi-Agent 基础 —— 为什么需要多个 Agent
+# 第 23 章：Multi-Agent 基础 —— 为什么需要多个 Agent
 
 > "一个人可以走得很快，但一群人可以走得更远。" 这句话在 AI Agent 领域同样成立。当单个 Agent 面对复杂任务捉襟见肘时，多个 Agent 协作便成了一种自然而优雅的解决方案。
 
@@ -701,7 +701,7 @@ class ReviewerAgent:
             # 提取 JSON 部分
             json_start = result.index("{")
             json_end = result.rindex("}") + 1
-            review_result = eval(result[json_start:json_end])
+            review_result = json.loads(result[json_start:json_end])
         except (ValueError, SyntaxError):
             # 如果解析失败，返回默认结果
             review_result = {

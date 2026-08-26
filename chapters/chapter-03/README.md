@@ -2,6 +2,8 @@
 
 > **本章定位：** Agent 的底层是 LLM API 调用。不掌握 API 的工程细节（重试、限流、成本控制、错误处理），就无法构建可靠的 Agent。本章将带你从简单的 API 调用到生产级的工程实践，构建一个健壮的 LLM API 客户端。
 
+> **版本提示：** Chat Completions、Responses、各厂商 Messages API 的字段和能力并不完全一致。本章示例用于解释请求/响应和适配层，实际接入前请锁定 SDK 版本，读取官方 schema，并为模型、工具调用和结构化输出写契约测试。
+
 ---
 
 ## 学习目标
@@ -24,7 +26,7 @@
 
 ### 3.1.1 核心概念
 
-OpenAI API 的核心是 Chat Completions 接口。让我们逐个拆解每个参数的含义。
+历史上最常见的接口是 Chat Completions；当前项目也可能使用 Responses 或其他供应商接口。不要把某个 SDK 的字段当作通用标准，应在适配层统一消息、工具调用、用量、错误和取消语义。
 
 ```python
 from openai import OpenAI
@@ -48,7 +50,7 @@ response = client.chat.completions.create(
 )
 ```
 
-**消息角色详解：**
+**消息角色详解（不同接口名称可能不同）：**
 
 | 角色 | 说明 | 用途 | 在 Agent 中的作用 |
 |------|------|------|------------------|

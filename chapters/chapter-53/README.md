@@ -1,4 +1,4 @@
-# 第53章：Agent 与代码 —— 代码生成、审查与执行
+# 第 53 章：Agent 与代码 —— 代码生成、审查与执行
 
 ## 学习目标
 
@@ -242,9 +242,9 @@ class CodeGeneratorAgent:
         prompt = f"""为以下代码生成测试用例。
 
 代码：
-```{language}
+~~~{language}
 {code}
-```
+~~~
 
 需求：{json.dumps(requirements, ensure_ascii=False)}
 
@@ -283,9 +283,9 @@ class CodeGeneratorAgent:
         prompt = f"""为以下代码生成说明文档。
 
 代码：
-```{language}
+~~~{language}
 {code}
-```
+~~~
 
 请提供：
 1. 功能概述
@@ -467,9 +467,9 @@ class CodeReviewAgent:
         prompt = f"""审查以下 {language} 代码。
 
 代码：
-```{language}
+~~~{language}
 {code}
-```
+~~~
 
 上下文：{json.dumps(context or {}, ensure_ascii=False)}
 

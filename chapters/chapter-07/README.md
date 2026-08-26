@@ -344,7 +344,7 @@ def search_web(query: str) -> str:
 def calculator(expression: str) -> str:
     """执行数学计算"""
     try:
-        return str(eval(expression))
+        return safe_calculate(expression)
     except Exception as e:
         return f"计算错误：{e}"
 

@@ -1,119 +1,69 @@
 # AI Agent 系统工程：从基础到生产
 
-> 一本面向工程师的 AI Agent 系统级教程，从 LLM 原理到生产级 Agent 系统的完整知识体系。
+这是一套面向工程师的中文教程，目标是把“会调用模型”推进到“能设计、验证、上线和治理 Agent 系统”。仓库保留 70 篇原始章节，但阅读入口改为专题单元：先建立共同模型，再通过一个纵向项目逐步加入检索、记忆、规划、工具、安全和评估能力。
 
-**本书由 Claude Code（Anthropic 官方 CLI 工具）书写。**
+> 内容状态：持续维护（最后审阅：2026-08）。模型名称、SDK 和价格变化很快；正文中的版本与价格只用于解释概念，运行代码前请以供应商官方文档为准。
 
-## 书籍定位
+## 先从哪里开始
 
-本书不是浅层科普，而是一套完整的系统级教程。读完后你将：
+- **零基础路线（4 周）**：阅读 [学习路线](docs/learning-path.md)，完成单元 A→B→C→D。
+- **已有 LLM 经验**：直接看 [专题地图](SUMMARY.md)，按需要跳到“检索与记忆”“编排与多智能体”或“生产工程”。
+- **准备做项目**：先读 [纵向项目说明](docs/capstone.md)，再从第 10 章或第 57 章开始。
+- **准备贡献**：阅读 [贡献指南](CONTRIBUTING.md) 与 [内容质量清单](docs/quality-checklist.md)。
+- **想先看系统全貌**：阅读 [参考架构](docs/architecture.md)。
 
-- 理解 LLM、Prompt、Tool Calling、RAG、Memory、Planning、Workflow、Multi-Agent 的底层逻辑
-- 理解 Agent = Model + Tools + Memory + State + Context + Runtime + Guardrails + Evaluation
-- 能判断什么时候应该用 Agent，什么时候应该用普通 Workflow
-- 理解 OpenClaw、Hermes 等前沿框架的架构思想
-- 理解 Harness Engineering 为什么成为 2026 年 Agent 工程的新关键词
-- 能设计安全、可观测、可评估、可部署的生产级 Agent 系统
+## 课程结构
 
-## 仓库结构
+| 单元 | 主题 | 原始章节 | 完成标准 |
+| --- | --- | --- | --- |
+| A | 基础模型与 Agent 心智模型 | 1–10 | 能解释一次 Agent 循环，并写出最小可运行版本 |
+| B | 知识、状态与编排 | 11–22 | 能为任务选择 RAG、Memory、Workflow 或 Agent |
+| C | 多智能体协作 | 23–30 | 能设计通信、协调、终止与失败转移 |
+| D | 可靠性与生产工程 | 31–44 | 有评估集、审计、预算、部署和回滚方案 |
+| E | 协议、工具与专项 Agent | 45–56 | 能安全接入外部工具、代码、浏览器和数据 |
+| F | 六个实战项目 | 57–66 | 能交付一个带测试和观测的端到端项目 |
+| G | 产品、治理与未来 | 67–70 | 能把技术方案转化为可负责的产品决策 |
 
-```
-ai-agent-from-zero/
-└── chapters/          # 每章的学习笔记和总结（共 70 章）
-```
+完整的专题入口见 [SUMMARY.md](SUMMARY.md)。每个专题页会说明：为什么这样排序、哪些章节可以跳读、必须产出的工程制品是什么。
 
-## 全书目录
+## 核心心智模型
 
-### 第一部分：基础认知（第 1-10 章）
-1. LLM 的本质 —— 从语言模型到智能体的第一步
-2. Prompt Engineering —— Agent 的语言接口
-3. LLM API 工程 —— 从调用到生产
-4. Tool Calling —— Agent 的手脚
-5. Agent 的本质 —— LLM + 循环 + 工具
-6. Agent 的分类与适用场景
-7. Agent 的认知架构 —— ReAct 与推理模式
-8. Agent 的状态管理 —— 对话历史与上下文
-9. Agent 的错误处理与容错
-10. 构建你的第一个完整 Agent
-
-### 第二部分：核心能力（第 11-22 章）
-11. RAG 基础 —— 检索增强生成的原理
-12. RAG 进阶 —— 检索质量优化
-13. Memory 系统 —— Agent 的记忆机制
-14. Memory 进阶 —— 向量记忆与语义搜索
-15. Planning —— Agent 的规划能力
-16. Planning 进阶 —— 层次化规划与动态调整
-17. Agent 推理模式深入 —— 从 ReAct 到 Reflexion
-18. Tool Use 进阶 —— 动态工具与工具学习
-19. Output Parsing —— 结构化输出与解析
-20. Agent 的上下文管理 —— 窗口限制的工程对策
-21. LangChain 基础 —— 框架的架构思想
-22. LangGraph —— 图驱动的 Agent 编排
-
-### 第三部分：Multi-Agent 系统（第 23-30 章）
-23. Multi-Agent 基础 —— 为什么需要多个 Agent
-24. Multi-Agent 通信 —— 消息传递与共享状态
-25. Multi-Agent 协调 —— 策略与模式
-26. 角色化 Multi-Agent —— 专业分工
-27. Agent 辩论与自我纠正
-28. AutoGen 框架 —— 对话驱动的 Multi-Agent
-29. CrewAI 框架 —— 协作型 Multi-Agent
-30. Multi-Agent 系统设计 —— 架构与权衡
-
-### 第四部分：工程化（第 31-44 章）
-31. Agent 可观测性 —— 理解 Agent 在做什么
-32. LangSmith 与追踪实践
-33. Agent 评估体系 —— 如何知道 Agent 做得好不好
-34. Agent 单元测试 —— 测试 Agent 的代码部分
-35. Agent 安全基础 —— 风险与防护
-36. Agent 安全进阶 —— 沙箱与权限控制
-37. Agent 日志与审计 —— 合规与追溯
-38. Agent 成本优化 —— Token 经济学
-39. Agent 调试 —— 当 Agent 不按预期工作
-40. Agent 部署 —— 从开发到生产
-41. Agent 监控与告警 —— 生产环境的守护者
-42. Agent 版本管理与 A/B 测试
-43. Agent 的可扩展性设计 —— 从单机到集群
-44. Workflow vs Agent —— 选型决策框架
-
-### 第五部分：前沿框架与思想（第 45-56 章）
-45. OpenAI Assistants API —— 官方 Agent 实现
-46. Anthropic Claude 工具使用 —— Claude 的 Agent 能力
-47. MCP 协议 —— Agent 的标准化接口
-48. 自学习 Agent —— Hermes 与学习循环
-49. Harness Engineering —— Agent 工程的新范式
-50. OpenClaw —— 个人数字员工框架分析
-51. Agentic RAG —— Agent 驱动的检索增强
-52. Agent 与数据库 —— Text-to-SQL 与数据分析
-53. Agent 与代码 —— 代码生成、审查与执行
-54. Agent 与浏览器 —— Web Agent
-55. Agent 与文件系统 —— 文件操作 Agent
-56. Agent 框架对比与选型指南
-
-### 第六部分：实战项目（第 57-66 章）
-57. 项目 1 —— 研究助手 Agent
-58. 项目 2 —— PDF 分析 Agent
-59. 项目 3 —— 邮件 Agent
-60. 项目 4 —— 代码 Agent
-61. 项目 5 —— 个人数字员工
-62. 项目 6 —— 可学习 Agent（Hermes 风格）
-63. 项目实战总结 —— 6 个项目的架构对比
-64. 项目优化 —— 从原型到生产
-65. 项目展示 —— 如何呈现你的 Agent 项目
-66. 开源贡献 —— 为 Agent 生态做贡献
-
-### 第七部分：生产与商业化（第 67-70 章）
-67. Agent 产品设计 —— 从技术到产品
-68. Agent 商业化 —— 模式与案例
-69. Agent 的伦理与治理
-70. Agent 的未来 —— 2026-2028 展望
-
-## 核心公式
-
-```
+```text
 Agent = Model + Tools + Memory + State + Context + Runtime + Guardrails + Evaluation
 ```
 
+这个公式不是组件清单，而是一组必须同时回答的问题：模型如何决策？工具如何被授权和撤销？状态如何持久化？上下文如何裁剪？运行时如何限制循环？失败如何恢复？质量如何被测量？
+
+## 仓库结构
+
+```text
+ai-agent-from-zero/
+├── README.md                 # 项目首页与路线选择
+├── SUMMARY.md                # GitBook/文档站目录
+├── CONTRIBUTING.md           # 写作、代码和审阅规范
+├── docs/                     # 专题地图、术语、纵向项目和检查清单
+├── examples/                 # 与正文配套的最小、可测试示例
+├── scripts/                  # Markdown/链接质量检查
+├── .github/workflows/        # 提交时自动运行检查
+└── chapters/chapter-XX/      # 70 篇原始正文（保留稳定链接）
+```
+
+## 运行示例
+
+示例默认只使用 Python 标准库，不会发起真实 API 请求。这样可以先验证状态机、预算和工具边界，再替换成具体模型 SDK。
+
+```bash
+cd examples
+python -m unittest discover -v
+python agent_loop.py --task "计算 2 + 3"
+```
+
+需要接入供应商时，请将 API Key 放入环境变量或密钥管理系统，禁止提交 `.env`、真实邮箱、生产数据库和个人数据。关于模型适配、幂等、超时、重试和人工确认，见 [生产工程检查清单](docs/quality-checklist.md)。
+
+## 版本与事实核验
+
+教程中的供应商 API 仅作为接口思想示例，不承诺永久兼容。涉及以下内容时应在发布前重新核验：模型名称和上下文窗口、SDK 方法、价格、MCP/框架版本、法律法规和安全建议。正文若出现旧 API，优先参考同一专题页的“迁移提示”，并提交 Issue 标明章节、段落和验证日期。
+
 ## 许可证
 
-MIT License
+MIT License。欢迎以 Issue 或 Pull Request 方式纠错、补充案例和改进示例。

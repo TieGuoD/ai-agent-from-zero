@@ -191,7 +191,7 @@ language: zh            # 输出语言
 
 ## 🤝 参与贡献
 
-欢迎贡献！请查看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎贡献！请查看 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
 1. Fork 本仓库
 2. 创建特性分支 (`git checkout -b feature/amazing-feature`)
@@ -203,7 +203,7 @@ language: zh            # 输出语言
 
 ## 📄 开源协议
 
-本项目使用 MIT 协议。详见 [LICENSE](LICENSE)。
+本项目使用 MIT 协议。详见 [LICENSE](../../LICENSE)。
 
 ---
 

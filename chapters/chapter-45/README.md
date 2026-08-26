@@ -1,4 +1,6 @@
-# 第45章：OpenAI Assistants API —— 官方 Agent 实现
+# 第 45 章：OpenAI Assistants API —— 官方 Agent 实现
+
+> **版本提示（2026-08）：** 本章以 Assistants API 作为历史架构案例，重点是线程、运行和工具边界等思想。新项目应先核对 OpenAI 官方文档中当前推荐的 Responses/Agents 接口，并把供应商调用隔离在适配层，避免将示例 API 当成永久契约。
 
 ## 学习目标
 

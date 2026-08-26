@@ -255,7 +255,7 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 def calculator(expression: str) -> str:
     """数学计算工具"""
     try:
-        return str(eval(expression))
+        return safe_calculate(expression)
     except Exception as e:
         return f"计算错误：{e}"
 

@@ -226,7 +226,9 @@ def search_tool(query: str) -> str:
 def calculator_tool(expression: str) -> str:
     """计算器工具"""
     try:
-        return str(eval(expression))
+        # 使用 AST 白名单解析器（见第 10 章），不要对用户输入使用 eval。
+        from examples.agent_loop import calculate as safe_calculate
+        return safe_calculate(expression)
     except Exception as e:
         return f"计算错误: {e}"
 
@@ -843,4 +845,3 @@ with SqliteSaver.from_conn_string("workflow.db") as memory:
 - **人机协作**通过 `interrupt` 机制实现。在关键节点处暂停执行，等待人类输入后继续。
 
 - LangGraph 适合**复杂的多步骤工作流**，特别是需要状态管理、条件分支和人工介入的场景。对于简单的链式调用，直接使用 LangChain 即可。
-

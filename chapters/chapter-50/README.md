@@ -1,4 +1,4 @@
-# 第50章：OpenClaw —— 个人数字员工框架分析
+# 第 50 章：OpenClaw —— 个人数字员工框架分析
 
 ## 学习目标
 
@@ -342,7 +342,7 @@ def demo_digital_employee():
     
     def calculate(expression: str = "1+1") -> str:
         try:
-            result = eval(expression)
+            result = safe_calculate(expression)
             return f"计算结果: {result}"
         except Exception as e:
             return f"计算错误: {e}"
@@ -525,7 +525,7 @@ class WorkflowEngine:
         elif step.step_type == StepType.CONDITION:
             # 条件判断
             condition = step.config.get("condition", "true")
-            result = eval(condition, {"context": self.context})
+            result = evaluate_condition(condition, self.context)
             print(f"    条件判断: {condition} -> {result}")
             return result
         

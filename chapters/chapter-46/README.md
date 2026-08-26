@@ -1,4 +1,4 @@
-# 第46章：Anthropic Claude 工具使用 —— Claude 的 Agent 能力
+# 第 46 章：Anthropic Claude 工具使用 —— Claude 的 Agent 能力
 
 ## 学习目标
 
@@ -294,8 +294,10 @@ def calculator(expression: str) -> str:
     }
     
     try:
-        # 使用受限的 eval
-        result = eval(expression, {"__builtins__": {}}, allowed_names)
+        # 生产环境请使用 AST 白名单解析器或专用数学表达式库；
+        # 即使清空 builtins，eval 也不应直接接收不可信输入。
+        from examples.agent_loop import calculate as safe_calculate
+        result = safe_calculate(expression)
         return f"计算结果: {result}"
     except Exception as e:
         return f"计算错误: {str(e)}"

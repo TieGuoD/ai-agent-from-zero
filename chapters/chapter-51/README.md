@@ -1,4 +1,4 @@
-# 第51章：Agentic RAG —— Agent 驱动的检索增强
+# 第 51 章：Agentic RAG —— Agent 驱动的检索增强
 
 ## 学习目标
 

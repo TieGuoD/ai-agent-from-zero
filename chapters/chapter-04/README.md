@@ -263,7 +263,7 @@ def tool(name: str, description: str):
 def calculator(expression: str) -> str:
     """计算数学表达式"""
     try:
-        result = eval(expression)  # 注意：生产环境不要用 eval
+        result = safe_calculate(expression)  # 复用第 10 章的 AST 白名单计算器
         return str(result)
     except Exception as e:
         return f"计算错误：{e}"
@@ -565,7 +565,7 @@ def get_weather(city: str) -> str:
 def calculator(expression: str) -> str:
     """数学计算"""
     try:
-        result = eval(expression)
+        result = safe_calculate(expression)
         return str(result)
     except Exception as e:
         return f"计算错误：{e}"
